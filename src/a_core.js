@@ -118,14 +118,22 @@ function kisi(g,L,x,y,o={}){if(typeof L=='string')L=LOOK[L];const s=(o.s||1)*(L.
   g.save();g.translate(5+(L.old>.85?2:0),-80+br*.25);g.rotate(-le*(sw>.3?.86:.62)+(o.nod?.18+sin(T*1.4)*.08:0)+(kos*mv*.03*sin(ph*2)));bas(g,L);g.restore()});
  if(o.tut)o.tut(g,e1,e2);if(o.bag&&!ot){g.save();g.translate(e1[0],e1[1]);g.rotate(sw?-.2:-sin(ph)*.07*mv);bavul(g,2,8);g.restore()}
  gv(()=>cizK(k1,0));g.restore();return EL_}
-/* önden görünen, koltukta oturan kişi: (x,y) oturma yüzeyinin ortası */
-function oturan(g,L,x,y,s=.4){if(typeof L=='string')L=LOOK[L];const k=L.kid?.66:1,p=L.pant||L.skirt,c=L.coat,uz=L.kid?.62:1;g.save();g.translate(x,y);g.scale(s*k,s*k);const br=sin(T*1.8+x)*2;
- EL(g,0,10,150,26,'rgba(10,5,12,.35)');
- /* bacaklar: dizler öne, baldırlar aşağı */for(const q of[-1,1]){const B=70+190*uz;PA(g,`M${q*18} -8Q${q*14} 40 ${q*22} 66L${q*30} ${B}H${q*78}L${q*92} 60Q${q*96} 6 ${q*70} -20Z`,lg(g,0,0,0,B,shade(p,.1),p,shade(p,-.35)));EL(g,q*56,44,37,34,shade(p,.13));PA(g,`M${q*26} ${B-6}H${q*82}Q${q*96} ${B+22} ${q*88} ${B+34}H${q*22}Q${q*16} ${B+16} ${q*26} ${B-6}Z`,'#2a1a15')}
- if(L.skirt)PA(g,'M-84 -30Q-108 40 -100 92Q0 112 100 92Q108 40 84 -30Z',lg(g,0,-30,0,100,shade(p,.08),shade(p,-.3)));
- /* gövde */PA(g,'M-104 -190Q-112 -80 -90 6Q0 30 90 6Q112 -80 104 -190Z',lg(g,-110,0,110,0,shade(c,-.42),c,shade(c,.12)));PA(g,'M-26 -200L0 -90L26 -200Z',L.shirt||'#ddd');LN(g,shade(c,-.45),4,0,-92,0,14);for(const b of[-66,-26])EL(g,10,b,5,5,shade(c,-.55));
- g.save();g.translate(-130,-150-212+br);portre(g,L);g.restore();
- for(const q of[-1,1]){g.strokeStyle=shade(c,-.45);g.lineCap='round';g.lineJoin='round';g.lineWidth=48;g.beginPath();g.moveTo(q*90,-138+br);g.quadraticCurveTo(q*128,-58,q*66,14);g.stroke();g.strokeStyle=shade(c,q<0?-.18:.04);g.lineWidth=41;g.stroke();EL(g,q*58,24,24,20,L.skin,q*.5);for(let i=0;i<3;i++)LN(g,shade(L.skin,-.3),2.5,q*(50+i*9),26,q*(48+i*9),40)}g.restore()}
+/* önden görünen, oturan kişi: (x,y) oturma yüzeyi. o: eg(yaslanma), bag(bağdaş), sol/sag kol: 'diz' | 'sar' | 'kolluk' | 'yok' */
+function oturan(g,L,x,y,s=.4,o={}){if(typeof L=='string')L=LOOK[L];const k=L.kid?.68:1,p=L.pant||L.skirt,c=L.coat,uz=L.kid?.66:1,br=sin(T*1.6+x)*2.2;g.save();g.translate(x,y);g.scale(s*k,s*k);const lw=(w,q,...P_)=>{g.strokeStyle=q;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();for(let i=0;i<P_.length;i+=2)g.lineTo(P_[i],P_[i+1]);g.stroke()};
+ g.fillStyle='rgba(10,5,12,.3)';g.beginPath();g.ellipse(0,o.bag?46:8,o.bag?190:125,20,0,0,TAU);g.fill();
+ if(!o.bag){for(const q of[-1,1]){const B=74+176*uz,a=q*(L.skirt?40:78),f=q*(L.skirt?34:72);/* baldır: gölgede, bileğe doğru incelir */PA(g,`M${a-30} 60L${a+30} 60L${f+19} ${B}L${f-19} ${B}Z`,lg(g,0,70,0,B,shade(p,-.5),shade(p,-.24),shade(p,-.36)));PA(g,`M${f-24} ${B-10}H${f+24}Q${f+q*12+34} ${B+10} ${f+q*12+30} ${B+26}Q${f+q*10} ${B+40} ${f+q*12-30} ${B+26}Q${f+q*12-34} ${B+10} ${f-24} ${B-10}Z`,'#2b1a15');R(g,f+q*12-30,B+28,60,6,'#120b0a')}
+  if(L.skirt)PA(g,'M-88 -40Q-104 30 -84 84Q-70 100 0 98Q70 100 84 84Q104 30 88 -40Z',lg(g,0,-40,0,98,shade(p,-.22),shade(p,.2),shade(p,.02)),shade(p,-.4),2.5);
+  else for(const q of[-1,1])/* uyluk: kucaktan dize doğru öne gelir */PA(g,`M${q*3} -40Q${q*2} 10 ${q*36} 74Q${q*52} 104 ${q*84} 98Q${q*122} 90 ${q*116} 48Q${q*106} -10 ${q*88} -42Z`,lg(g,0,-44,0,100,shade(p,-.34),shade(p,.06),shade(p,.24),shade(p,-.06)),shade(p,-.45),2.5)}
+ else{const f=(q,z)=>{lw(58,shade(p,-.4),q*56,4,q*150,34);lw(52,shade(p,z),q*56,2,q*150,32);lw(50,shade(p,-.42),q*150,36,-q*34,62);lw(44,shade(p,z-.06),q*150,34,-q*34,60);PA(g,`M${-q*30} 44Q${-q*84} 40 ${-q*92} 64Q${-q*70} 84 ${-q*26} 78Z`,'#2a1a15')};f(-1,-.14);f(1,.06)}
+ g.rotate(o.eg||0);
+ const kol=(q,m)=>{if(!m||m=='yok')return;const S_=[q*92,-150+br],z=q<0?-.16:.06;let E_,H_;if(m=='diz'){E_=[q*126,-46];H_=[q*(L.kid&&!o.bag?46:74),o.bag?-4:34]}else if(m=='kolluk'){E_=[q*146,-62];H_=[q*176,-20]}else if(m=='sar'){E_=[q*168,-112];H_=[q*250,-92]}else if(m=='uzat'){E_=[q*142,-66];H_=[q*232,-18]}else{E_=[q*150,-196];H_=[q*170,-280+sin(T*6)*14]}lw(50,shade(c,-.45),...S_,...E_,...H_);const d=Math.atan2(H_[1]-E_[1],H_[0]-E_[0]);g.save();g.translate(H_[0]+cos(d)*20,H_[1]+sin(d)*20);g.rotate(d);RR(g,-16,-16,40,32,15,L.skin);for(let i=0;i<3;i++)LN(g,shade(L.skin,-.3),2.2,8,-8+i*8,23,-8+i*8);g.restore();lw(43,shade(c,z),...S_,...E_,...H_);LN(g,shade(c,-.4),4,H_[0]+cos(d+1.57)*20,H_[1]+sin(d+1.57)*20,H_[0]-cos(d+1.57)*20,H_[1]-sin(d+1.57)*20)};
+ if(o.sag=='sar')kol(1,'sar');
+ /* gövde: düşük omuz, hafif geriye yaslı */PA(g,'M-112 -128Q-104 -60 -88 -6Q0 22 88 -6Q104 -60 112 -128Q60 -176 0 -176Q-60 -176 -112 -128Z',lg(g,-110,0,110,0,shade(c,-.42),shade(c,-.04),shade(c,.1)));
+ g.save();g.translate(-130,-150-250+br);portre(g,L);g.restore();
+ g.globalAlpha=.35;EL(g,0,-2,88,13,'#120a0c');g.globalAlpha=1;PA(g,'M-26 -132L0 -66L26 -132Z',L.shirt||'#ddd');LN(g,shade(c,-.45),3.5,0,-68,0,6);for(const b of[-46,-12])EL(g,10,b,5,5,shade(c,-.55));
+ kol(-1,o.sol||'diz');if(o.sag!='sar')kol(1,o.sag||'diz');g.restore()}
+/* öne açık bavul: içinde üç hatıra */
+function bavulAcik(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);EL(g,0,4,92,13,'rgba(10,5,12,.4)');PO(g,'#6a391d',-78,-58,78,-58,70,-134,-70,-134);PO(g,'#d9b98a',-70,-62,70,-62,63,-127,-63,-127);for(const q of[-30,30])LN(g,'#a88552',4,q,-62,q*.92,-127);RR(g,-84,-58,168,58,6,lg(g,0,-58,0,0,'#a9683a','#6a391d'));R(g,-76,-56,152,9,'#3a2010');RR(g,-58,-78,42,26,2,'#e9dfc9');RR(g,-8,-82,30,30,2,'#f4ead0');for(let i=0;i<3;i++)R(g,-3,-76+i*6,20,2,'#8b7a63');RR(g,30,-80,34,27,2,'#fff');R(g,33,-77,28,18,'#a08560');for(const q of[-48,44])R(g,q,-58,8,58,'#e0c48c');RR(g,-12,-40,24,17,3,'#d8b05a');g.restore()}
 function bas(g,L){const sk=L.skin,sd=shade(sk,-.25);
  if(L.long)PA(g,'M-15 -14Q-26 10 -20 32Q-8 36 -4 20L0 -10Z',shade(L.hair,-.1));
  PA(g,'M-14 -6Q-15 -20 0 -20Q14 -20 14 -7L16 1Q20 5 15 6.5L14 11Q13 19 4 19Q-6 19 -10 11Z',lg(g,-14,0,16,0,sd,sk,shade(sk,.14)));
