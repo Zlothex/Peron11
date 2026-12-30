@@ -22,7 +22,7 @@ let AC=null,MG,SG,ambN=null,ambId='';
 function audio(){if(AC){if(AC.state!=='running')AC.resume();return}
  try{AC=new(window.AudioContext||window.webkitAudioContext)();SG=AC.createGain();MG=AC.createGain();SG.connect(AC.destination);
  const dl=AC.createDelay(1),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=.31;fb.gain.value=.34;wet.gain.value=.3;MG.connect(AC.destination);MG.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(AC.destination);vol();amb(ambId,1)}catch(e){AC=null}}
-function vol(){if(!AC)return;SG.gain.value=OPT.ses?.8:0;MG.gain.value=OPT.muzik?.42:0}
+var vol=function(){if(!AC)return;SG.gain.value=OPT.ses?.8:0;MG.gain.value=OPT.muzik?.42:0}
 function tone(f,d=.12,type='sine',v=.2,to=0,at=0){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(SG);o.start(t);o.stop(t+d+.02)}
 let nb=null;function nbuf(){if(!nb){nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return nb}
 function noise(d=.1,f=900,v=.2,type='lowpass',at=0){if(!AC)return;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime+at;s.buffer=nbuf();b.type=type;b.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b);b.connect(g);g.connect(SG);s.start(t,Math.random());s.stop(t+d)}
@@ -32,11 +32,11 @@ const plk={};function pluck(f,v,at){if(!AC)return;const k=Math.round(f);let b=pl
  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=v;s.connect(g);g.connect(MG);s.start(at)}
 const SCL=[0,1.7,3,5,7,8.5,10,12,13.7,15,17],MOOD={huzun:{r:147,t:.36,p:.62},kos:{r:165,t:.17,p:.9},umut:{r:175,t:.3,p:.75},gizem:{r:131,t:.46,p:.45},fabrika:{r:123,t:.23,p:.7}};
 let mood='huzun',mN=0,mI=4,mNext=0;const mR=RNG(1961);let phr=[];
-function music(){if(!AC||!OPT.muzik||paused)return;const M=MOOD[mood];if(mNext<AC.currentTime)mNext=AC.currentTime+.05;while(mNext<AC.currentTime+.4){const b=mN%16;if(b==0){if(mR()<.45||!phr.length){phr=[];let i=mI;for(let k=0;k<16;k++){i=cl(i+[-2,-1,-1,0,1,1,2][mR()*7|0],0,9);phr.push(mR()<M.p||k%8==0?i:-1)}phr[14]=0;phr[15]=-1;mI=4}}
+var music=function(){if(!AC||!OPT.muzik||paused)return;const M=MOOD[mood];if(mNext<AC.currentTime)mNext=AC.currentTime+.05;while(mNext<AC.currentTime+.4){const b=mN%16;if(b==0){if(mR()<.45||!phr.length){phr=[];let i=mI;for(let k=0;k<16;k++){i=cl(i+[-2,-1,-1,0,1,1,2][mR()*7|0],0,9);phr.push(mR()<M.p||k%8==0?i:-1)}phr[14]=0;phr[15]=-1;mI=4}}
  const n=phr[b];if(n>=0){pluck(M.r*2*2**(SCL[n]/12),.5+.2*(b%4==0),mNext);if(mR()<.18)pluck(M.r*2*2**(SCL[Math.min(10,n+1)]/12),.2,mNext-.05<AC.currentTime?mNext:mNext-.05)}
  if(b%4==0)pluck(M.r*(b==8?1.5:1),.55,mNext);if((mood=='kos'||mood=='fabrika')&&b%2==0)noise(.05,b%4==0?160:2600,b%4==0?.22:.03,b%4==0?'lowpass':'highpass',mNext-AC.currentTime);mNext+=M.t;mN++}}
-function amb(id,force){if(id===ambId&&!force)return;ambId=id;if(!AC)return;if(ambN){try{ambN.s.stop()}catch(e){}ambN=null}const A={ruzgar:[420,.05],tren:[210,.22],gar:[600,.05],fabrika:[150,.24],gece:[300,.025]}[id];if(!A)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nbuf();s.loop=true;f.type='lowpass';f.frequency.value=A[0];g.gain.value=A[1];s.connect(f);f.connect(g);g.connect(SG);s.start();ambN={s,g}}
-let ambT=0;function ambTick(dt){ambT-=dt;if(ambT>0||!AC||paused)return;if(ambId=='tren'){noise(.07,700,.2);noise(.07,600,.16,'lowpass',.13);ambT=.86}else if(ambId=='fabrika'){noise(.12,240,.4);tone(70,.12,'square',.05);ambT=.95}else if(ambId=='gar'){ambT=6+Math.random()*8;noise(1.4,900,.05,'bandpass')}else ambT=1}
+var amb=function(id,force){if(id===ambId&&!force)return;ambId=id;if(!AC)return;if(ambN){try{ambN.s.stop()}catch(e){}ambN=null}const A={ruzgar:[420,.05],tren:[210,.22],gar:[600,.05],fabrika:[150,.24],gece:[300,.025]}[id];if(!A)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nbuf();s.loop=true;f.type='lowpass';f.frequency.value=A[0];g.gain.value=A[1];s.connect(f);f.connect(g);g.connect(SG);s.start();ambN={s,g}}
+let ambT=0;var ambTick=function(dt){ambT-=dt;if(ambT>0||!AC||paused)return;if(ambId=='tren'){noise(.07,700,.2);noise(.07,600,.16,'lowpass',.13);ambT=.86}else if(ambId=='fabrika'){noise(.12,240,.4);tone(70,.12,'square',.05);ambT=.95}else if(ambId=='gar'){ambT=6+Math.random()*8;noise(1.4,900,.05,'bandpass')}else ambT=1}
 /* ---------- çizim yardımcıları ---------- */
 function rr(g,x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 const R=(g,x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
@@ -48,7 +48,7 @@ const LN=(g,c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;
 const PA=(g,d,f,s,w)=>{const p=new Path2D(d);if(f){g.fillStyle=f;g.fill(p)}if(s){g.strokeStyle=s;g.lineWidth=w||2;g.stroke(p)}};
 function glow(g,x,y,r,c,a=1){const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,`rgba(${c},${a})`);l.addColorStop(.4,`rgba(${c},${a*.35})`);l.addColorStop(1,`rgba(${c},0)`);g.fillStyle=l;g.fillRect(x-r,y-r,r*2,r*2)}
 const SERIF='"Rockwell","Roboto Slab","Bookman Old Style",Georgia,serif';
-const TX=(g,s,x,y,z,c,al='center',f=SERIF,w='bold')=>{g.fillStyle=c;g.font=`${w} ${z}px ${f}`;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y)};
+let TX=(g,s,x,y,z,c,al='center',f=SERIF,w='bold')=>{g.fillStyle=c;g.font=`${w} ${z}px ${f}`;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y)};
 const mk=(w,h,k=1)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);const g=c.getContext('2d');g.scale(k,k);return[c,g]};
 let grainC=null;function grain(g,w,h,a=.1){if(!grainC){const[c,q]=mk(256,256);const d=q.createImageData(256,256);const r=RNG(5);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}q.putImageData(d,0,0);grainC=c}g.save();g.globalAlpha=a;g.globalCompositeOperation='overlay';g.fillStyle=g.createPattern(grainC,'repeat');g.fillRect(0,0,w,h);g.restore()}
 /* zemin dokusu: benek ve çizik */

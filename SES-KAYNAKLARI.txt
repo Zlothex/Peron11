@@ -1,0 +1,18 @@
+PERON 11: SES KAYNAKLARI / SOUND CREDITS
+
+Müzik: Qulvaris (Suno ile hazırlandı)
+
+Kamu malı kayıtlar (CC0 1.0):
+- Kenney: Impact Sounds, RPG Audio, Interface Sounds (kenney.nl)
+- rubberduck: 100 CC0 SFX, 100 CC0 SFX #2, 100 CC0 metal and wood SFX, 75 CC0 breaking/falling/hit SFX, 80 CC0 RPG SFX, 30 CC0 SFX loops (opengameart.org)
+- Ben Burnes (Abstraction): Books, Paper, Writing
+
+Atıf gerektiren kayıtlar (Creative Commons Attribution, creativecommons.org/licenses/by/3.0 ve /4.0), AltSFX 12 ses setinden (CC BY 3.0), kısaltılıp ses düzeyi değiştirilerek kullanıldı:
+- "steam train horn 01", eliasheuninck (freesound.org), CC BY 3.0
+- "steam1", gadzooks (freesound.org), CC BY 3.0
+- "Air Steam Various short 01", 2imitk (freesound.org), CC BY 3.0
+- "Digging1", cameronmusic (freesound.org), CC BY 3.0
+- "Boat Horn", Alexander (orangefreesounds.com), CC BY 4.0
+- "Bleat Sound" ve "Cow Mooing Sound", Mike Koenig (soundbible.com), CC BY 3.0
+- "Truck engine", Joseph Sardin (bigsoundbank.com), kamu malı
+- "school bus truck horn honk 50m away", kyles (freesound.org), CC0
