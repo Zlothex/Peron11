@@ -8,4 +8,4 @@
 - Çevrimdışı: siteyi internetle bir kez aç, sonra internetsiz de çalışır. `index.html` dosyasını bilgisayara indirip açmak da yeter.
 - Kaynak kod `src/` içinde; `cd src && python3 build.py` ile `index.html` yeniden oluşur.
 
-Karakterler, fabrika ve olaylar kurgudur. © Qulvaris Studios
+Karakterler, fabrika ve olaylar kurgudur. Telif hakları Qulvaris'e aittir.
