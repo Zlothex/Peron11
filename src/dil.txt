@@ -575,3 +575,22 @@ Kol: A onay ve zıpla, B kay, X yana geç, Y bavul ¦ Gamepad: A confirm and jum
 Yolculuk ¦ Journey ¦ Reise
 BUGÜN ¦ TODAY ¦ HEUTE
 Başlamak için dokun ¦ Tap to start ¦ Tippen zum Starten
+Tam ekran ¦ Fullscreen ¦ Vollbild
+Bölümler ¦ Chapters ¦ Kapitel
+Mini oyunlar ¦ Mini-games ¦ Minispiele
+Bölümler ve mini oyunlar ¦ Chapters and mini-games ¦ Kapitel und Minispiele
+Hile açıldı: bütün bölümler ve mini oyunlar ¦ Cheat unlocked: all chapters and mini-games ¦ Cheat aktiv: alle Kapitel und Minispiele
+Yürümek ve bakmak için ekrana dokun ¦ Tap the screen to walk and look around ¦ Tippe zum Gehen und Umsehen auf den Bildschirm
+Olmadı. Listeden bir daha dene. ¦ Not quite. Try again from the list. ¦ Nicht geschafft. Versuch es über die Liste noch einmal.
+Tamamlandı! ¦ Done! ¦ Geschafft!
+Sil ¦ Delete ¦ Löschen
+Muhtarın mührü ¦ The headman's stamp ¦ Der Stempel des Vorstehers
+Odun kırma ¦ Chopping wood ¦ Holz hacken
+Yük yakalama ¦ Catching cargo ¦ Ladung fangen
+Trene atlayış ¦ Leap onto the train ¦ Sprung auf den Zug
+Vagon koşusu ¦ Carriage run ¦ Lauf durch den Waggon
+Kazana kömür ¦ Coal for the boiler ¦ Kohle für den Kessel
+Bekçiden saklan ¦ Hide from the guard ¦ Versteck dich vor dem Wächter
+Silinen satır ¦ The erased line ¦ Die gelöschte Zeile
+Gece kaçışı ¦ Night escape ¦ Flucht in der Nacht
+Köyünü kur ¦ Rebuild your village ¦ Bau dein Dorf auf

@@ -11,4 +11,4 @@ function dilSec(l){OPT.dil=l;cOn.clear();store.set('opt',OPT);document.documentE
 /* duraklatma ekranındaki yolculuk hattı */
 const DURAK=['Yola Çıkış','Tren','Peron 11','Fabrika','Final'],HANGI=[0,0,0,0,1,1,2,2,2,3,3,4,4];
 function yolYaz(){const n=HANGI[S.stage]||0;$('#yol').innerHTML=DURAK.map((d,i)=>`<li class="${i<n?'gec':i==n?'bur':''}"><i></i><span>${C(d)}</span></li>`).join('');$('#nere').textContent=C(BOLUM_AD[S.stage]||'')}
-function devamYaz(){const k=store.get('kayit',null);$('#devam').style.display=k?'':'none';if(k)$('#dnere').textContent=C(BOLUM_AD[k.stage]);$('#bjen').style.display=store.get('hile',0)?'':'none'}
+function devamYaz(){const k=store.get('kayit',null);$('#devam').style.display=k?'':'none';if(k)$('#dnere').textContent=C(BOLUM_AD[k.stage]);const hk=store.get('hile',0);$('#bjen').style.display=hk&1?'':'none';$('#bbol').style.display=hk&2?'':'none'}

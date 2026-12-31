@@ -1,5 +1,5 @@
 /* çevrimdışı oynama: internet varsa yenisini al, yoksa kayıtlıyı aç. Müzikler oyun açıldıktan sonra arkada kaydedilir. */
-const C='peron11-v4',D=['./','index.html','manifest.json','icon.png','icon-192.png'],M=['ana','kosu','fabrika','final'].map(a=>'muzik/'+a+'.mp3');
+const C='peron11-v5',D=['./','index.html','manifest.json','icon.png','icon-192.png'],M=['ana','kosu','fabrika','final'].map(a=>'muzik/'+a+'.mp3');
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(D)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('peron11-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='muzik')e.waitUntil(caches.open(C).then(c=>Promise.all(M.map(m=>c.match(m).then(r=>r||c.add(m)).catch(()=>{})))))});
