@@ -22,3 +22,6 @@ Diğer:
 - FilmCow Royalty Free Sound Effects Library (filmcow.itch.io): otobüsün altındaki yol uğultusu
 
 muzik/ klasöründeki kasaba, istanbul, tren, munih, yurt, arsiv, telefon, yol ve defter parçaları bu oyun için kodla bestelendi (src/beste.py). Kayıt ya da örnek içermez.
+
+
+Almanca konuşmalar ve gar anonsları: Notevibes yapay zekâ sesleri (notevibes.com; hazır sesler Susanne, Ralf, Frank, Ulrich, Katrin, Volker). Gar hoparlörü ve yankı efektleri sonradan eklendi. itch.io / CrazyGames paketinde bu sesler yoktur.
