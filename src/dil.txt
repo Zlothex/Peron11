@@ -514,7 +514,7 @@ Son: Traktörün Sesi ¦ Ending: The Sound of the Tractor ¦ Ende: Der Klang des
 Son: Aynı Sofrada ¦ Ending: At the Same Table ¦ Ende: An einem Tisch
 Son: İki Dilde Rüya ¦ Ending: Dreaming in Two Languages ¦ Ende: Träume in zwei Sprachen
 Bu oyun, 1961'den sonra tahta bavullarla yola çıkan yüz binlerce insanın anısına yapıldı.<br>Karakterler, fabrika ve olaylar kurgudur. ¦ This game is dedicated to the hundreds of thousands who set out with wooden suitcases after 1961.<br>The characters, the factory and the events are fictional. ¦ Dieses Spiel ist den Hunderttausenden gewidmet, die nach 1961 mit Holzkoffern aufbrachen.<br>Figuren, Fabrik und Ereignisse sind erfunden.
-Pullar: {0}/11   ·   Doğru mektup: {1}/3   ·   Kalkış haftası: {2}   ·   Görülen sonlar: {3}/5 ¦ Stamps: {0}/11   ·   Honest letters: {1}/3   ·   Week of departure: {2}   ·   Endings seen: {3}/5 ¦ Marken: {0}/11   ·   Ehrliche Briefe: {1}/3   ·   Abfahrt in Woche: {2}   ·   Enden: {3}/5
+Pullar: {0}/11   ·   Doğru söz: {1}/4   ·   Kalkış haftası: {2}   ·   Görülen sonlar: {3}/5 ¦ Stamps: {0}/11   ·   Honest words: {1}/4   ·   Week of departure: {2}   ·   Endings seen: {3}/5 ¦ Marken: {0}/11   · Wahre Worte: {1}/4   ·   Abfahrt in Woche: {2}   ·   Enden: {3}/5
 On bir pulun hepsini bulursan gizli bir son açılır. ¦ Find all eleven stamps to unlock a secret ending. ¦ Finde alle elf Marken für ein geheimes Ende.
 Telif hakları Qulvaris'e aittir. ¦ All rights belong to Qulvaris. ¦ Alle Rechte liegen bei Qulvaris.
 Ana menü ¦ Main menu ¦ Hauptmenü
@@ -693,3 +693,132 @@ Bu sayfa henüz boş ¦ This page is still empty ¦ Diese Seite ist noch leer
 Bu sayfa, "{0}" bölümünü bitirince açılır. ¦ This page opens when you finish the chapter "{0}". ¦ Diese Seite öffnet sich nach dem Kapitel „{0}“.
 Fotoğraflar gerçek. Yusuf, Recep, Cemal ve Nermin kurgudur. ¦ The photos are real. Yusuf, Recep, Cemal and Nermin are fictional. ¦ Die Fotos sind echt. Yusuf, Recep, Cemal und Nermin sind erfunden.
 Hatıra defterine yeni bir sayfa eklendi ¦ A new page was added to the memory book ¦ Eine neue Seite im Erinnerungsbuch
+Pasaport ¦ Passport ¦ Reisepass
+Oyun hakkında yorum bırak ¦ Leave a comment about the game ¦ Schreib einen Kommentar zum Spiel
+Beğendin mi? Eksik ne var? Bize yaz. ¦ Did you like it? What's missing? Tell us. ¦ Gefällt es dir? Fehlt etwas? Schreib uns.
+Pasaportuna yeni damga ¦ New stamp in your passport ¦ Neuer Stempel im Pass
+Damgalarını ana menüdeki pasaportta görürsün. ¦ See your stamps in the passport on the main menu. ¦ Deine Stempel findest du im Pass im Hauptmenü.
+Damgalar: {0}/{1} ¦ Stamps: {0}/{1} ¦ Stempel: {0}/{1}
+Doğum: 1940 ¦ Born 1940 ¦ Geboren 1940
+Son kartpostalım ¦ My last postcard ¦ Meine letzte Postkarte
+Bir damgaya dokun, nasıl kazanıldığını gör. ¦ Tap a stamp to see how to earn it. ¦ Tippe auf einen Stempel und sieh, wie man ihn bekommt.
+Tavan arası ¦ Attic ¦ Dachboden
+Telefon ¦ Telephone ¦ Telefon
+Mektuplar ¦ Letters ¦ Briefe
+Yaz yolu ¦ Summer road ¦ Sommerreise
+Bütün yol ¦ The whole way ¦ Ganze Reise
+Koşu ¦ Chase ¦ Lauf
+Sirkeci ¦ Sirkeci ¦ Sirkeci
+München ¦ München ¦ München
+Kilit açıldı ¦ Unlocked ¦ Schloss offen
+Yolun açık olsun ¦ Safe travels ¦ Gute Reise
+Sapasağlam ¦ Fit and well ¦ Kerngesund
+Son vagon ¦ Last carriage ¦ Letzter Wagen
+Kar yolcusu ¦ Snow traveller ¦ Reise im Schnee
+Hoş geldin ¦ Welcome ¦ Willkommen
+Doğru otobüs ¦ The right bus ¦ Richtiger Bus
+İlk vardiya ¦ First shift ¦ Erste Schicht
+Gece arşivi ¦ Night archive ¦ Archiv bei Nacht
+Yolun sonu ¦ Journey's end ¦ Ende der Reise
+İlk cuma ¦ First Friday ¦ Erster Freitag
+Çiziksiz ¦ Not a scratch ¦ Ohne Kratzer
+Alo, anne? ¦ Hello, Mum? ¦ Hallo, Mama?
+Sözün eri ¦ True to your word ¦ Ehrlich währt
+Eksiksiz bagaj ¦ Nothing lost ¦ Alles dabei
+On bir pul ¦ Eleven stamps ¦ Elf Marken
+Eski bavulun şifresini çöz. ¦ Solve the old suitcase lock. ¦ Knack das Schloss am alten Koffer.
+Kâğıtları tamamla ve otobüse bin. ¦ Complete your papers and catch the bus. ¦ Mach die Papiere fertig und steig in den Bus.
+Üç muayeneyi geç, işçi kartını al. ¦ Pass three medical checks and get your worker card. ¦ Besteh drei Untersuchungen und hol die Arbeiterkarte.
+Trene yetiş ve atla. ¦ Catch the train and jump on. ¦ Erreiche den Zug und spring auf.
+Karda kalan treni yeniden yürüt. ¦ Get the snowbound train moving again. ¦ Bring den Zug im Schnee wieder in Fahrt.
+Peron 11'de yolunu bul. ¦ Find your way on Platform 11. ¦ Finde deinen Weg auf Gleis 11.
+Kalabalıkta doğru otobüse yetiş. ¦ Reach the right bus through the crowd. ¦ Erreiche im Gedränge den richtigen Bus.
+Kemal'in defterini bul. ¦ Find Kemal's notebook. ¦ Finde Kemals Heft.
+Halle 3'te ilk iş gününü bitir. ¦ Finish your first day in Hall 3. ¦ Schaff deinen ersten Tag in Halle 3.
+Kaza raporunun gerçeğini ortaya çıkar. ¦ Uncover the truth of the accident report. ¦ Bring die Wahrheit über den Unfallbericht ans Licht.
+Kemal'i Peron 11'de bul. ¦ Find Kemal on Platform 11. ¦ Finde Kemal auf Gleis 11.
+Hikâyeyi bir sona ulaştır. ¦ Reach any ending of the story. ¦ Erreiche ein Ende der Geschichte.
+Daha ilk haftada otobüse yetiş. ¦ Catch the bus in the very first week. ¦ Nimm gleich in der ersten Woche den Bus.
+Bir koşuyu hiçbir şeye çarpmadan bitir. ¦ Finish a chase without hitting anything. ¦ Schaff einen Lauf, ohne irgendwo anzustoßen.
+Jetonlar bitmeden konuşmayı tamamla. ¦ Finish the call before the coins run out. ¦ Beende das Gespräch, bevor die Münzen ausgehen.
+Annene her seferinde doğruyu söyle. ¦ Tell your mother the truth every time. ¦ Sag deiner Mutter jedes Mal die Wahrheit.
+Altı hediyeyi de kapıya sağ salim ulaştır. ¦ Bring all six gifts safely to the door. ¦ Bring alle sechs Geschenke heil bis zur Tür.
+Gizli on bir pulun hepsini topla. ¦ Collect all eleven hidden stamps. ¦ Sammle alle elf versteckten Marken.
+Jetonlu telefon ¦ The phone box ¦ Die Telefonzelle
+Süre çubuğu bitmeden yeni jeton at. Jetonların sayılı. ¦ Drop in a new coin before the bar runs out. You only have a few. ¦ Wirf eine Münze nach, bevor der Balken leer ist. Du hast nur wenige.
+Jeton at ¦ Drop a coin ¦ Münze einwerfen
+Ahizeyi as ¦ Hang up ¦ Auflegen
+Alo? Alo! Yusuf, sen misin yavrum? ¦ Hello? Hello! Yusuf, is that you, my dear? ¦ Hallo? Hallo! Yusuf, bist du es, mein Kind?
+Benim anne. Sesini duymak ne güzel. ¦ It's me, Mum. It's so good to hear you. ¦ Ich bin's, Mama. Wie schön, dich zu hören.
+Benim anne! Hattı zor buldum. ¦ It's me, Mum! Getting a line was hard. ¦ Ich bin's, Mama! Die Leitung war schwer zu kriegen.
+Sesin uzaktan geliyor. Karnın doyuyor mu? ¦ You sound so far away. Are you eating enough? ¦ Du klingst so weit weg. Wirst du auch satt?
+Doyuyor, ama senin ekmeğini çok özledim. ¦ Yes, but I miss your bread so much. ¦ Ja, aber dein Brot fehlt mir sehr.
+Burada her gün et yiyoruz, merak etme. ¦ We eat meat every day here, don't worry. ¦ Hier gibt es jeden Tag Fleisch, keine Sorge.
+İşin ağır mı oğlum? ¦ Is the work hard, son? ¦ Ist die Arbeit schwer, mein Sohn?
+Ağır anne. Akşamları ellerim tutmuyor. ¦ It is, Mum. By evening I can't feel my hands. ¦ Ja, Mama. Abends spüre ich meine Hände nicht mehr.
+Çok kolay, hiç yorulmuyorum. ¦ Very easy, I never get tired. ¦ Ganz leicht, ich werde nie müde.
+Kemal'i buldun mu? ¦ Have you found Kemal? ¦ Hast du Kemal gefunden?
+Daha bulamadım. Ama izindeyim, söz. ¦ Not yet. But I'm on his trail, I promise. ¦ Noch nicht. Aber ich bin ihm auf der Spur, versprochen.
+Buldum anne, çok iyi, sana selamı var. ¦ I have, Mum. He's very well and sends his love. ¦ Ja, Mama. Es geht ihm gut, er lässt dich grüßen.
+Ne zaman döneceksin? ¦ When are you coming back? ¦ Wann kommst du zurück?
+Bilmiyorum anne. Bilmediğimi söylemek zor. ¦ I don't know, Mum. It's hard to admit that. ¦ Ich weiß es nicht, Mama. Das zu sagen fällt mir schwer.
+Baharda oradayım, tarihi bile belli. ¦ I'll be there in spring, the date is already set. ¦ Im Frühling bin ich da, das Datum steht schon fest.
+"Doğruyu duymak içimi rahatlattı oğlum. Allah'a emanet ol." ¦ "Hearing the truth eased my heart, son. God keep you." ¦ „Die Wahrheit zu hören hat mich beruhigt, mein Sohn. Gott behüte dich.“
+"İyi olmana sevindim. Ama sesin öyle demiyor yavrum." ¦ "I'm glad you're well. But your voice says otherwise, dear." ¦ „Schön, dass es dir gut geht. Aber deine Stimme sagt etwas anderes, mein Kind.“
+Dııt... dııt... Hat kesildi. Son sözün yarım kaldı. ¦ Beep... beep... The line went dead. Your last words were cut off. ¦ Tuut... tuut... Die Leitung ist tot. Dein letzter Satz blieb halb.
+POSTANE ¦ POST OFFICE ¦ POSTAMT
+Köşede yeni bir telefon kulübesi var. Köyünün postanesini bağlatabilirim. Beş jetonun var, uzun konuşma. ¦ There's a new phone box on the corner. I can have them connect your village post office. You have five coins, so keep it short. ¦ An der Ecke steht eine neue Telefonzelle. Ich kann dich mit dem Postamt in deinem Dorf verbinden lassen. Du hast fünf Münzen, fass dich kurz.
+Annem saat sekizde postanede bekler. Mektupta yazmıştım. ¦ My mother will be waiting there at eight. I told her in my letter. ¦ Meine Mutter wartet dort um acht. Ich habe es ihr geschrieben.
+Kesildi... Yine de sesini duydum ya, yeter. ¦ Cut off... But I heard her voice, and that's enough. ¦ Unterbrochen... Aber ich habe ihre Stimme gehört, das reicht.
+Doğruyu söyleyince omzumdan bir çuval indi sanki. ¦ Telling the truth felt like putting down a heavy sack. ¦ Als ich die Wahrheit sagte, fiel mir eine Last von den Schultern.
+Ona yalan söyledim. Sesim titredi, anladı mı acaba? ¦ I lied to her. My voice shook. Did she notice? ¦ Ich habe sie angelogen. Meine Stimme hat gezittert. Ob sie es gemerkt hat?
+Televizyon ¦ Television ¦ Fernseher
+Halı ¦ Carpet ¦ Teppich
+Bisiklet ¦ Bicycle ¦ Fahrrad
+Oyuncak bebek ¦ Doll ¦ Puppe
+Radyo ¦ Radio ¦ Radio
+Yere düştü! Komşuya kaldı. ¦ It fell! The neighbour can have it. ¦ Runtergefallen! Das behält der Nachbar.
+bagajın üstüne gelince bırak ¦ let go above the roof rack ¦ über dem Dachträger loslassen
+Bagaj hazır! ¦ All loaded! ¦ Alles verladen!
+düştü! ¦ fell off! ¦ verloren!
+TÜRKİYE ¦ TÜRKİYE ¦ TÜRKEI
+Hediye ¦ Gifts ¦ Geschenke
+Yukarı ya da aşağı dokun, şerit değiştir ¦ Tap above or below to change lanes ¦ Tippe oben oder unten, um die Spur zu wechseln
+Şerit değiştir: ↑ ve ↓ ¦ Change lanes: ↑ and ↓ ¦ Spur wechseln: ↑ und ↓
+İzin Yolu ¦ The Holiday Road ¦ Die Urlaubsfahrt
+Dönüş Yolu ¦ The Road Home ¦ Die Heimfahrt
+Temmuz. Bütün mahalle arabasını yüklüyor. ¦ July. The whole street is loading its cars. ¦ Juli. Die ganze Straße belädt ihre Autos.
+Üç yıl çalıştım. Şimdi yol köye. ¦ Three years of work. Now the road leads home. ¦ Drei Jahre Arbeit. Jetzt geht es ins Dorf.
+Almanya'dan köye üç bin kilometre. Çatıda hediyeler, arkada çocuklar, camdan rüzgâr. ¦ Three thousand kilometres from Germany to the village. Gifts on the roof, children in the back, wind through the window. ¦ Dreitausend Kilometer von Deutschland ins Dorf. Geschenke auf dem Dach, Kinder auf der Rückbank, Wind durchs Fenster.
+Biriktirdiğim parayla eski bir araba aldım. Arka koltukta kimse yok, ama çatı dolu. ¦ I bought an old car with my savings. The back seat is empty, but the roof is full. ¦ Von meinem Ersparten habe ich ein altes Auto gekauft. Die Rückbank ist leer, aber das Dach ist voll.
+Hepsi sağlam gelmiş! Ama en güzel hediye sizsiniz. ¦ Everything arrived in one piece! But you are the best gift. ¦ Alles heil angekommen! Aber das schönste Geschenk seid ihr.
+Yolda düşenlere üzülme oğlum. Siz geldiniz ya. ¦ Don't grieve over what fell off, son. You're here. ¦ Sei nicht traurig um das Verlorene, mein Sohn. Ihr seid ja da.
+Oğlum! Bu kadar yükü o yoldan nasıl getirdin? ¦ Son! How did you bring all this down that road? ¦ Mein Sohn! Wie hast du das alles über diese Straße gebracht?
+Yolda ne düştüyse düşsün. Sen düşmedin ya, o yeter. ¦ Never mind what fell on the way. You didn't, and that's enough. ¦ Was unterwegs fiel, soll liegen bleiben. Du bist nicht gefallen, das genügt.
+Hatıra kartpostalı ¦ Souvenir postcard ¦ Erinnerungspostkarte
+Paylaş ¦ Share ¦ Teilen
+Resmi indir ¦ Download picture ¦ Bild speichern
+Telefonda: resme basılı tutup da kaydedebilirsin. ¦ On a phone you can also press and hold the picture to save it. ¦ Am Handy kannst du das Bild auch durch langes Drücken speichern.
+MÜNİH GARI ¦ MUNICH ¦ MÜNCHEN HBF
+Pullar ¦ Stamps ¦ Marken
+Doğru söz ¦ Honest words ¦ Wahre Worte
+Anneciğim, yolu buldum. ¦ Dear Mum, I found the way. ¦ Liebe Mama, ich habe den Weg gefunden.
+Oyunu sen de oyna ¦ Play the game ¦ Spiel es auch
+Bagajı yükle ¦ Load the roof ¦ Dach beladen
+Yaz yolu, 1973 ¦ Summer road, 1973 ¦ Sommerreise 1973
+Beyaz önlük, kalın bir defter. Kararı onlar verecekti. ¦ White coats, a thick book. They would decide. ¦ Weiße Kittel, ein dickes Buch. Sie würden entscheiden.
+Derin nefes al. Tut. Bir damga, bütün bir hayat. (Canlandırma) ¦ Breathe in. Hold it. One stamp, a whole life. (Re-enactment) ¦ Tief einatmen. Anhalten. Ein Stempel, ein ganzes Leben. (Nachgestellt)
+Gerçek fotoğraf: işyeri doktoru, Magdeburg, 1950 civarı ¦ Real photo: company doctor, Magdeburg, around 1950 ¦ Echtes Foto: Betriebsarzt, Magdeburg, um 1950
+Gerçek fotoğraf: İstanbul'dan Trakya'ya kalkan tren, Kasım 1922 ¦ Real photo: train leaving Istanbul for Thrace, November 1922 ¦ Echtes Foto: Zug von Istanbul nach Thrakien, November 1922
+Sirkeci Garı. 1961'de de bu kapıdan girilirdi. (Fotoğraf: 2008) ¦ Sirkeci Station. In 1961 people entered through this door too. (Photo: 2008) ¦ Der Bahnhof Sirkeci. Auch 1961 ging man durch diese Tür. (Foto: 2008)
+Bu garlar kalabalık vedaları hep bildi. Kasım 1922. ¦ These tracks had always known crowded farewells. November 1922. ¦ Volle Abschiede kannte dieser Bahnhof schon immer. November 1922.
+Düdük çaldı. Kimse ilk adımı atmak istemedi, tren attı. (Canlandırma) ¦ The whistle blew. No one wanted to take the first step, so the train did. (Re-enactment) ¦ Der Pfiff ertönte. Niemand wollte den ersten Schritt tun, also tat ihn der Zug. (Nachgestellt)
+Gerçek fotoğraf: Türk Hava Yolları uçağı, Brüksel, 1967 ¦ Real photo: Turkish Airlines plane, Brussels, 1967 ¦ Echtes Foto: Flugzeug der Turkish Airlines, Brüssel, 1967
+O yılların pervaneli yolcu uçaklarından biri. Fotoğraf 1967'den. ¦ One of the propeller airliners of those years. The photo is from 1967. ¦ Eines der Propellerflugzeuge jener Jahre. Das Foto ist von 1967.
+Kapı açıldı. Elli beş adam, elli beş bavul, aynı soğuk. (Canlandırma) ¦ The door opened. Fifty-five men, fifty-five suitcases, the same cold. (Re-enactment) ¦ Die Tür ging auf. Fünfundfünfzig Männer, fünfundfünfzig Koffer, dieselbe Kälte. (Nachgestellt)
+Gerçek fotoğraf: Münih Garı, 1965 ve 1968 ¦ Real photos: Munich Central Station, 1965 and 1968 ¦ Echte Fotos: München Hauptbahnhof, 1965 und 1968
+Münih Garı, 1965. Bizim için bütün Almanya bu kapıyla başladı. ¦ Munich Central, 1965. For us, all of Germany began at this door. ¦ München Hauptbahnhof, 1965. Für uns begann ganz Deutschland an dieser Tür.
+Yukarıda herkes bir yere yetişiyordu. 1968. ¦ Upstairs, everyone was rushing somewhere. 1968. ¦ Oben hatte es jeder eilig. 1968.
+Peronun altında bir kazan çorba ve uzun bir liste vardı. (Canlandırma) ¦ Below the platform there was a pot of soup and a long list. (Re-enactment) ¦ Unter dem Gleis gab es einen Topf Suppe und eine lange Liste. (Nachgestellt)
+SİRKECİ ¦ SİRKECİ ¦ SİRKECİ
+FERNSPRECHER ¦ FERNSPRECHER ¦ FERNSPRECHER

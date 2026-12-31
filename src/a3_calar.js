@@ -1,5 +1,5 @@
 /* ---------- gerçek sesler ve müzik ---------- */
-let SPB=null,mzIst=0;const MZ={},MZAD={huzun:'ana',umut:'ana',gizem:'fabrika',fabrika:'fabrika',kos:'kosu',final:'final'};let mzSim=null,mzG=null,mzAd='';
+let SPB=null,mzIst=0;const MZ={},MZAD={huzun:'ana',umut:'ana',gizem:'fabrika',fabrika:'fabrika',kos:'kosu',final:'final',kasaba:'kasaba',istanbul:'istanbul',tren:'tren',munih:'munih',yurt:'yurt',arsiv:'arsiv',telefon:'telefon',yol:'yol',defter:'defter'};let mzSim=null,mzG=null,mzAd='';
 const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
 const coz=(b,f)=>{try{const p=AC.decodeAudioData(b,f,()=>{});p&&p.catch&&p.catch(()=>{})}catch(e){}};
 function sesHazir(){if(!AC||SPB||SPB===0)return;SPB=0;coz(b64(SESB),b=>{SPB=b;amb(ambId,1)})}

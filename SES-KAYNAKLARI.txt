@@ -20,3 +20,5 @@ Atıf gerektiren kayıtlar (Creative Commons Attribution, creativecommons.org/li
 
 Diğer:
 - FilmCow Royalty Free Sound Effects Library (filmcow.itch.io): otobüsün altındaki yol uğultusu
+
+muzik/ klasöründeki kasaba, istanbul, tren, munih, yurt, arsiv, telefon, yol ve defter parçaları bu oyun için kodla bestelendi (src/beste.py). Kayıt ya da örnek içermez.

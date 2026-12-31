@@ -41,8 +41,8 @@ const sfx={step(){noise(.06,500+Math.random()*200,.12)},click(){tone(620,.05,'tr
 const plk={};function pluck(f,v,at){if(!AC)return;const k=Math.round(f);let b=plk[k];if(!b){const sr=AC.sampleRate,n=sr*1.7|0;b=plk[k]=AC.createBuffer(1,n,sr);const d=b.getChannelData(0),p=Math.max(2,Math.round(sr/f)),r=new Float32Array(p);for(let i=0;i<p;i++)r[i]=Math.random()*2-1;for(let i=0,j=0;i<n;i++){const q=(j+1)%p,x=(r[j]*.52+r[q]*.48)*.9965;d[i]=r[j];r[j]=x;j=q}}
  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=v;s.connect(g);g.connect(MG);s.start(at)}
 const SCL=[0,1.7,3,5,7,8.5,10,12,13.7,15,17],MOOD={huzun:{r:147,t:.36,p:.62},kos:{r:165,t:.17,p:.9},umut:{r:175,t:.3,p:.75},gizem:{r:131,t:.46,p:.45},fabrika:{r:123,t:.23,p:.7}};
-let mood='huzun',mN=0,mI=4,mNext=0;const mR=RNG(1961);let phr=[];
-var music=function(){if(!AC||!OPT.muzik||paused)return;const M=MOOD[mood];if(mNext<AC.currentTime)mNext=AC.currentTime+.05;while(mNext<AC.currentTime+.4){const b=mN%16;if(b==0){if(mR()<.45||!phr.length){phr=[];let i=mI;for(let k=0;k<16;k++){i=cl(i+[-2,-1,-1,0,1,1,2][mR()*7|0],0,9);phr.push(mR()<M.p||k%8==0?i:-1)}phr[14]=0;phr[15]=-1;mI=4}}
+let mood='huzun',mN=0,mI=4,mNext=0;try{document.fonts.load('700 20px P11','Ağş');document.fonts.load('400 20px P11','Ağş')}catch(e){}const mR=RNG(1961);let phr=[];
+var music=function(){if(!AC||!OPT.muzik||paused)return;const M=MOOD[mood]||MOOD.huzun;if(mNext<AC.currentTime)mNext=AC.currentTime+.05;while(mNext<AC.currentTime+.4){const b=mN%16;if(b==0){if(mR()<.45||!phr.length){phr=[];let i=mI;for(let k=0;k<16;k++){i=cl(i+[-2,-1,-1,0,1,1,2][mR()*7|0],0,9);phr.push(mR()<M.p||k%8==0?i:-1)}phr[14]=0;phr[15]=-1;mI=4}}
  const n=phr[b];if(n>=0){pluck(M.r*2*2**(SCL[n]/12),.5+.2*(b%4==0),mNext);if(mR()<.18)pluck(M.r*2*2**(SCL[Math.min(10,n+1)]/12),.2,mNext-.05<AC.currentTime?mNext:mNext-.05)}
  if(b%4==0)pluck(M.r*(b==8?1.5:1),.55,mNext);if((mood=='kos'||mood=='fabrika')&&b%2==0)noise(.05,b%4==0?160:2600,b%4==0?.22:.03,b%4==0?'lowpass':'highpass',mNext-AC.currentTime);mNext+=M.t;mN++}}
 var amb=function(id,force){if(id===ambId&&!force)return;ambId=id;if(!AC)return;if(ambN){try{ambN.s.stop()}catch(e){}ambN=null}const A={ruzgar:[420,.05],tren:[210,.22],gar:[600,.05],fabrika:[150,.24],gece:[300,.025]}[id];if(!A)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nbuf();s.loop=true;f.type='lowpass';f.frequency.value=A[0];g.gain.value=A[1];s.connect(f);f.connect(g);g.connect(SG);s.start();ambN={s,g}}
@@ -57,7 +57,7 @@ const EL=(g,x,y,a,b,c,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,r,0,T
 const LN=(g,c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
 const PA=(g,d,f,s,w)=>{const p=new Path2D(d);if(f){g.fillStyle=f;g.fill(p)}if(s){g.strokeStyle=s;g.lineWidth=w||2;g.stroke(p)}};
 function glow(g,x,y,r,c,a=1){const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,`rgba(${c},${a})`);l.addColorStop(.4,`rgba(${c},${a*.35})`);l.addColorStop(1,`rgba(${c},0)`);g.fillStyle=l;g.fillRect(x-r,y-r,r*2,r*2)}
-const SERIF='"Rockwell","Roboto Slab","Bookman Old Style",Georgia,serif';
+const SERIF='P11,"Rockwell","Roboto Slab","Bookman Old Style",Georgia,serif';
 let TX=(g,s,x,y,z,c,al='center',f=SERIF,w='bold')=>{g.fillStyle=c;g.font=`${w} ${z}px ${f}`;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y)};
 const mk=(w,h,k=1)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);const g=c.getContext('2d');g.scale(k,k);return[c,g]};
 let grainC=null;function grain(g,w,h,a=.1){if(!grainC){const[c,q]=mk(256,256);const d=q.createImageData(256,256);const r=RNG(5);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}q.putImageData(d,0,0);grainC=c}g.save();g.globalAlpha=a;g.globalCompositeOperation='overlay';g.fillStyle=g.createPattern(grainC,'repeat');g.fillRect(0,0,w,h);g.restore()}

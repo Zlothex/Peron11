@@ -1,7 +1,7 @@
 PERON 11: HATIRA DEFTERİ GÖRSEL KAYNAKLARI / PHOTO CREDITS
 
 Fotoğraflar gerçektir. Oyunda kırpıldı ve eski film görünümü eklendi (sepya, tanecik, çizik, kamera hareketi).
-Fotoğraflar ve bunlardan yapılan film kareleri CC BY-SA 3.0 (Almanya) lisansıyla paylaşılır: https://creativecommons.org/licenses/by-sa/3.0/de/
+Aşağıda başka lisans yazmayan fotoğraflar ve bunlardan yapılan film kareleri CC BY-SA 3.0 (Almanya) lisansıyla paylaşılır: https://creativecommons.org/licenses/by-sa/3.0/de/
 İstanbul fotoğrafı: https://creativecommons.org/licenses/by-sa/3.0/
 Yusuf, Recep, Cemal ve Nermin kurgudur; fotoğraftaki kişiler onlar değildir.
 
@@ -17,5 +17,12 @@ Yusuf, Recep, Cemal ve Nermin kurgudur; fotoğraftaki kişiler onlar değildir.
 - paydos.jpg: Vardiya çıkışı, Wolfsburg, 26 Ocak 1973. Bundesarchiv, B 145 Bild-F038809-0028 / Schaack, Lothar / CC-BY-SA 3.0
 - kadinlar.jpg: İtalyan kadın işçiler, Stollwerck, Köln, 4 Haziran 1962. Bundesarchiv, B 145 Bild-F013093-0001 / Unterberg, Rolf / CC-BY-SA 3.0
 - ford.jpg: Savaştan sonraki ilk Ford Taunus, Köln, 23 Kasım 1948. Bundesarchiv, Bild 183-2005-0722-512 / CC-BY-SA 3.0
+- doktor.jpg: İşyeri doktoru, Schäffer & Budenberg, Magdeburg, 1950 ya da biraz öncesi. "100 Jahre Wertarbeit" (1950) kitabından, yazarı bilinmiyor. Kamu malı (PD-anon-70-EU). https://commons.wikimedia.org/wiki/File:Betriebsarzt_bei_Schäffer_%26_Budenberg.jpg
+- sirkeci1.jpg: Sirkeci Garı, 28 Nisan 2008. Martin Dürrschnabel, düzenleme AlMare, CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/). https://commons.wikimedia.org/wiki/File:Bahnhofsfront-Istanbul-Sirkeci_retouched_2.jpg
+- sirkeci2.jpg: İstanbul'dan Trakya'ya giden tren, Kasım 1922. Agence Rol / Bibliothèque nationale de France (Gallica, btv1b53096071d). Kamu malı.
+- ucak.jpg: Türk Hava Yolları Vickers Viscount 794 TC-SEL, Brüksel, 1967. Christian Volpati, GFDL 1.2 (metni: GFDL-1.2.txt). Bu fotoğraf ve ondan yapılan film kareleri aynı lisansla paylaşılır. https://commons.wikimedia.org/wiki/File:THY_Vickers_Viscount_794_Volpati-1.jpg
+- munih1.jpg: Münih Garı önü, 1965. FOTO:FORTEPAN / Artfókusz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:1965_Cars_Hauptbahnhof_Munich.jpg
+- munih2.jpg: Münih Garı giriş holü, 1968. Foto: Harald Bischoff, die mad.ag, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). https://commons.wikimedia.org/wiki/File:1958-Hauptbahnhof-München-innen-800px.jpg
 
-Doktor muayenesi, Sirkeci, uçak, Peron 11, bant ve harita sahneleri oyunun kendi çizimidir (canlandırma).
+Altında "Canlandırma" yazan sahneler ve harita oyunun kendi çizimidir. Yeni eklenen altı fotoğraf 1961'deki olayların kendisini göstermez; yılı ve yeri her birinin altında yazar.
+Yazı tipi: Roboto Slab, Apache License 2.0.
