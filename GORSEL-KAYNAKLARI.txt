@@ -26,3 +26,5 @@ Yusuf, Recep, Cemal ve Nermin kurgudur; fotoğraftaki kişiler onlar değildir.
 
 Altında "Canlandırma" yazan sahneler ve harita oyunun kendi çizimidir. Yeni eklenen altı fotoğraf 1961'deki olayların kendisini göstermez; yılı ve yeri her birinin altında yazar.
 Yazı tipi: Roboto Slab, Apache License 2.0.
+
+Qulvaris introsundaki yazı tipi: Archivo, SIL Open Font License 1.1.
