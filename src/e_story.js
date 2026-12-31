@@ -147,5 +147,5 @@ $('#devam').onclick=()=>{audio();sfx.stamp();S=Object.assign(yeniS(),store.get('
 {const b=$('#btam'),d=document,ok=d.fullscreenEnabled&&DOK;b.style.display=ok?'':'none';b.onclick=()=>{audio();sfx.click();if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}}
 $('#yeni').onclick=()=>{audio();sfx.stamp();S=yeniS();oyna()};
 $('#surdur').onclick=()=>dur();$('#anam').onclick=()=>{paused=false;menu()};document.querySelectorAll('.pul').forEach(b=>b.onclick=()=>{audio();sfx.stamp();dilSec(b.dataset.d)});$('#bdur').onclick=()=>dur();$('#bcan').onclick=()=>{audio();canta()};
-const kb=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();audio();mini&&mini[f]&&mini[f]()});kb('#kz','zip');kb('#kk','kay');kb('#ky','yana');
+const kb=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();audio();mini&&mini[f]&&mini[f]()});kb('#kz','zip');kb('#kk','kay');$('#kk').addEventListener('pointerdown',()=>{kayTut=1});for(const n of['pointerup','pointercancel','pointerleave'])addEventListener(n,()=>{kayTut=0});kb('#ky','yana');
 function acilis(){window.QulvarisIntro?QulvarisIntro.bitince(menu):menu()}
