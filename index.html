@@ -96,6 +96,7 @@ d.getElementById('yatb').onclick=kilit;d.getElementById('yatg').onclick=function
   Ayarlar (isteğe bağlı, aynı satıra yazılır):
     data-tekrar="her"    her açılışta oynar (normalde sekme başına bir kez)
     data-sessiz          ses çalmaz
+  Sağ alttaki kapalı hoparlör, tarayıcı sesi engellediğinde çıkar; dokununca ses gelir.
   Intro sayfa açılır açılmaz başlar. Tarayıcı sesi engellerse ilk dokunuşta/tuşta
   ses, görüntünün o anki yerinden girer.
   Oyunu intro bitince başlatmak için:
@@ -126,12 +127,14 @@ st.textContent="@font-face{font-family:QvArc;font-stretch:62% 125%;font-weight:6
 #qv .w,#qv .t{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;pointer-events:none}
 #qv .w{letter-spacing:.05em;padding-left:.05em;opacity:0;will-change:transform,opacity}
 #qv .w i{display:inline-block;font-style:normal;opacity:0;will-change:transform,opacity,filter}
+#qv .s{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#dfe8ff;background:rgba(120,140,255,.16);opacity:0;transition:opacity .4s;pointer-events:none}
+#qv.mute .s{opacity:.85}
 #qv .t{font-variation-settings:'wdth' 112;letter-spacing:.42em;padding-left:.42em;color:#cdd8f7;opacity:0}
 `;
 document.head.appendChild(st);
 
 var S=document.createElement('div');S.id='qv';
-S.innerHTML='<canvas></canvas><div class="w" role="img" aria-label="QULVARIS"></div><p class="t">AI STUDIOS</p>';
+S.innerHTML='<canvas></canvas><div class="w" role="img" aria-label="QULVARIS"></div><p class="t">AI STUDIOS</p><div class="s" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg></div>';
 (document.body||document.documentElement).appendChild(S);
 var cv=S.querySelector('canvas'),wd=S.querySelector('.w'),tg=S.querySelector('.t'),L=[];
 'QULVARIS'.split('').forEach(function(c){var i=document.createElement('i');i.textContent=c;wd.appendChild(i);L.push(i)});
@@ -492,7 +495,7 @@ function snd(A,O,t){
   osc('triangle',HIT,HIT+.5,[[HIT,190],[HIT+.15,65]],env(HIT,[[HIT+.008,.36],[HIT+.45,1e-4]],0,.4));
   nz(HIT,HIT+1.9,flt('lowpass',.7,HIT,[[HIT,4200],[HIT+.35,700],[HIT+1.8,120]],env(HIT,[[HIT+.01,.3],[HIT+.3,.1],[HIT+1.8,1e-4]],0,1)));
   // geniş akor (Re maj9)
-  var pad=env(HIT,[[HIT+.25,.1],[HIT+1.4,.085],[MID,.07],[TXT,.02],[TXT+.5,1e-4]],0,1.2);
+  var pad=env(HIT,[[HIT+.25,.075],[HIT+1.4,.06],[MID,.05],[TXT,.02],[TXT+.5,1e-4]],0,1.2);
   var pf=flt('lowpass',.8,HIT,[[HIT,420],[HIT+.6,2400],[HIT+2,1000],[MID,900],[TXT,3200]],pad);
   [73.42,146.83,220,329.63,369.99,554.37].forEach(function(f,i){[-9,8].forEach(function(d){osc('sawtooth',HIT,TXT+.55,[[HIT,f]],pf,d+i)})});
   // gezegenler yerine otururken altı çan
@@ -503,9 +506,52 @@ function snd(A,O,t){
   [[-.95,.9],[.95,-.9]].forEach(function(p,i){var a=TXT+.05+i*.12;nz(a,a+1.2,flt('bandpass',1.8,a,[[a,900],[a+.5,3200],[a+1.2,700]],env(a,[[a+.5,.2],[a+1.2,1e-3]],p,.8)))});
   var B=TXT+.2;
   osc('sine',B,B+2.6,[[B,82],[B+.25,49],[B+2.5,49]],env(B,[[B+.03,.62],[B+.6,.38],[B+2.5,1e-4]],0,.15));
-  var p2=env(B,[[B+.5,.1],[B+1.6,.085],[EXIT,.06],[END+.6,1e-4]],0,1.3),f2=flt('lowpass',.8,B,[[B,350],[B+.9,2700],[EXIT,1100],[END+.5,500]],p2);
+  var p2=env(B,[[B+.5,.078],[B+1.6,.066],[EXIT,.05],[END+.6,1e-4]],0,1.3),f2=flt('lowpass',.8,B,[[B,350],[B+.9,2700],[EXIT,1100],[END+.5,500]],p2);
   [98,146.83,220,293.66,369.99,493.88].forEach(function(f,i){[-9,8].forEach(function(d){osc('sawtooth',B,END+.65,[[B,f]],f2,d+i)})});
   [739.99,987.77,1174.66,1479.98,2217.46].forEach(function(f,i){var a=B+.15+i*.13;[[1,.055],[2.76,.012]].forEach(function(o){osc('sine',a,a+2.2,[[a,f*o[0]]],env(a,[[a+.008,o[1]],[a+2.1/o[0],1e-4]],(i%2?1:-1)*.6,1.8))})});
+  // ---- ses efektleri ----
+  // ışık küreleri halkaları çizerken: hızla birlikte tizleşen, sağa sola dönen elektrik vızıltısı
+  [[0,1,98],[1,-1,147]].forEach(function(v){
+    var a=1.5,z=HIT+.12,G=A.createGain(),pn=A.createStereoPanner?A.createStereoPanner():null,cp=new Float32Array(96),cg=new Float32Array(96),cf=new Float32Array(96),j;
+    for(j=0;j<96;j++){var u=a+(z-a)*j/95,o=ORB[v[0]?3:0],an=o[2]+.42*u+5*Math.tanh((u-2.65)/.75),sp=.42+6.67/Math.pow(Math.cosh((u-2.65)/.75),2);
+      cp[j]=Math.cos(an)*.85;cg[j]=.0001+.05*(sp/7)*sm(a,a+.5,u)*(1-sm(z-.12,z,u))*(.75+.25*Math.sin(an*2));cf[j]=v[2]*(1+sp*.16)}
+    G.gain.setValueAtTime(0,t);G.gain.setValueCurveAtTime(cg,t+a,z-a);
+    if(pn){pn.pan.setValueCurveAtTime(cp,t+a,z-a);G.connect(pn);pn.connect(O);pn.connect(rv)}else{G.connect(O);G.connect(rv)}
+    var bp=flt('bandpass',1.1,a,[[a,700],[2.7,2600],[z,3800]],G);
+    [-11,0,12].forEach(function(d){var o=A.createOscillator();o.type='sawtooth';o.detune.value=d;o.frequency.setValueCurveAtTime(cf,t+a,z-a);o.connect(bp);o.start(t+a);o.stop(t+z)});
+    nz(a,z,flt('bandpass',3,a,[[a,1200],[2.7,5200],[z,6400]],G));
+  });
+  // dört halka sırayla kapanır: metal + cam kilit
+  [2.85,3.03,3.2,3.36].forEach(function(a,i){var p=[-.5,.5,-.3,.3][i],f=[587.33,739.99,880,1174.66][i];
+    nz(a,a+.07,flt('highpass',.7,a,[[a,3000]],env(a,[[a+.002,.2],[a+.05,1e-4]],p,.6)));
+    osc('sine',a,a+.14,[[a,210],[a+.09,75]],env(a,[[a+.003,.26],[a+.13,1e-4]],p*.5,.2));
+    [[1,.075,.7],[2.76,.03,.35],[5.4,.012,.18]].forEach(function(m){osc('sine',a,a+m[2]+.05,[[a,f*m[0]]],env(a,[[a+.004,m[1]],[a+m[2],1e-4]],p,1.2))})});
+  // logo patlaması: çıtırtı ve yayılan dalga
+  nz(HIT,HIT+.22,flt('highpass',.6,HIT,[[HIT,6500],[HIT+.2,1800]],env(HIT,[[HIT+.003,.3],[HIT+.2,1e-4]],0,.8)));
+  nz(HIT+.05,HIT+1.5,flt('bandpass',1.1,HIT+.05,[[HIT+.05,2600],[HIT+1.4,260]],env(HIT+.05,[[HIT+.2,.2],[HIT+1.45,1e-4]],0,1)));
+  // küreler fırlayıp gezegen olur: altı "vup" + yerine oturma
+  ORB.forEach(function(o,i){var a=HIT+.16+i*.09,p=(i%2?1:-1)*(.35+.1*i),q=1.25-o[4]*4;
+    nz(a,a+.4,flt('bandpass',2.4,a,[[a,500*q],[a+.16,2600*q],[a+.38,600*q]],env(a,[[a+.15,.13],[a+.38,1e-4]],[p*.2,p],.6)));
+    var b=a+.5;osc('sine',b,b+.3,[[b,520*q],[b+.05,260*q],[b+.25,215*q]],env(b,[[b+.006,.15],[b+.28,1e-4]],p,.8))});
+  // halkaların içinden geçiş: her halka kulağın yanından geçer
+  osc('sawtooth',MID,TXT,[[MID,48],[TXT-.1,190]],flt('lowpass',2.5,MID,[[MID,140],[TXT-.12,1500],[TXT,200]],env(MID,[[TXT-.14,.17],[TXT,1e-4]],0,.3)));
+  [6.22,6.29,6.37,6.46].forEach(function(a,i){var d=i%2?1:-1;
+    nz(a,a+.24,flt('bandpass',1.6,a,[[a,3400],[a+.2,480]],env(a,[[a+.02,.34],[a+.22,1e-4]],[-.9*d,.9*d],.5)));
+    osc('sine',a,a+.2,[[a,250-i*25],[a+.16,80]],env(a,[[a+.01,.26],[a+.19,1e-4]],.5*d,.2))});
+  // yazı ekranı: ışık çizgileri kılıç gibi keser
+  ORB.forEach(function(o,i){var a=TXT+.28+i*.09,d=o[3];
+    nz(a,a+.62,flt('bandpass',2.6,a,[[a,900],[a+.3,3000+i*320],[a+.6,800]],env(a,[[a+.28,.15],[a+.6,1e-4]],[-.95*d,.95*d],.5)));
+    osc('sawtooth',a,a+.6,[[a,150+i*22],[a+.3,240+i*26],[a+.58,120+i*15]],flt('lowpass',1,a,[[a,500],[a+.3,1900],[a+.58,400]],env(a,[[a+.28,.03],[a+.58,1e-4]],[-.95*d,.95*d],.4)))});
+  // harfler netleşirken cam tıklar (merkezden kenara)
+  [0,1,2,3].forEach(function(k){[-1,1].forEach(function(d){var a=TXT+.32+(k+.5)*.09+(d>0?.03:0),f=[1174.66,1479.98,1760,2349.32][k];
+    osc('triangle',a,a+.35,[[a,f]],env(a,[[a+.003,.05],[a+.32,1e-4]],d*(.15+.22*k),1));
+    nz(a,a+.03,flt('highpass',.7,a,[[a,5200]],env(a,[[a+.002,.07],[a+.025,1e-4]],d*(.15+.22*k),.4)))})});
+  // yazı oturur + küçük "AI STUDIOS" parıltısı
+  var Z=TXT+1.02;osc('sine',Z,Z+1.1,[[Z,96],[Z+.12,49]],env(Z,[[Z+.006,.6],[Z+1,1e-4]],0,.25));
+  nz(Z,Z+.3,flt('lowpass',.7,Z,[[Z,2600],[Z+.25,250]],env(Z,[[Z+.005,.2],[Z+.28,1e-4]],0,.8)));
+  [2349.32,2959.96,3520].forEach(function(f,i){var a=TXT+1.4+i*.075;osc('sine',a,a+.9,[[a,f]],env(a,[[a+.004,.045],[a+.85,1e-4]],(i-1)*.5,1.6))});
+  // oyuna geçiş
+  nz(EXIT-.1,END+.15,flt('bandpass',.9,EXIT-.1,[[EXIT-.1,300],[END-.15,2800],[END+.15,900]],env(EXIT-.1,[[END-.2,.26],[END+.15,1e-4]],0,.8)));
 }
 
 // ---- akış ----
@@ -521,11 +567,13 @@ function play(){
   if(!ac||!buf||src||phase!==2||ac.state!=='running')return;
   var o=(performance.now()-t0)/1000;if(o>END-.3)return;
   var v=ac.createGain(),n=ac.currentTime;src=ac.createBufferSource();src.buffer=buf;src.connect(v).connect(ac.destination);
-  v.gain.setValueAtTime(0,n);v.gain.linearRampToValueAtTime(1,n+(o>.4?.25:.03));src.start(n,Math.max(0,o));
+  v.gain.setValueAtTime(0,n);v.gain.linearRampToValueAtTime(1,n+(o>.4?.25:.03));src.start(n,Math.max(0,o));S.classList.remove('mute');
 }
 // ses önceden hazırlanır, böylece istenen andan başlatılabilir
 function prep(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} // iPhone sessiz tuşunda da duyulsun
   try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  setTimeout(function(){if(!gone&&phase===2&&!src&&ac.state!=='running')S.classList.add('mute')},700);
   try{
     var sr=44100,A=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,Math.ceil(sr*(END+2.2)),sr),m=A.createGain(),c=A.createDynamicsCompressor();
     m.gain.value=.8;c.threshold.value=-10;c.ratio.value=5;c.attack.value=.004;c.release.value=.18;m.connect(c).connect(A.destination);snd(A,m,.02);
